@@ -128,3 +128,6 @@ node_modules/
 # Ignore IDEA files
 .idea/
 local.properties
+
+# NYT Games APKM used as the patching/RE reference (large, not committed)
+*.apkm

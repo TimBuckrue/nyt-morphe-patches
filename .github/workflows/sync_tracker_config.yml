@@ -70,13 +70,16 @@ jobs:
         if: success()
         env:
           GH_TOKEN: ${{ secrets.PATCHES_TRACKER_TOKEN }}
+          # Upstream's shared patches-tracker. Point this at your own
+          # patches-tracker repo (and set PATCHES_TRACKER_TOKEN), or remove
+          # this step entirely if the tracker isn't used.
           TRACKER_REPO: rushiranpise/patches-tracker
           TRACKER_EVENT: sync-config-from-constants
 
         run: |
           if [ -z "${GH_TOKEN}" ]; then
-            echo "::error::PATCHES_TRACKER_TOKEN is required."
-            exit 1
+            echo "::warning::PATCHES_TRACKER_TOKEN is not set; skipping tracker sync."
+            exit 0
           fi
 
           gh api \

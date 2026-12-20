@@ -14,8 +14,10 @@ val nytGamesUnlockSubscriptionPatch = bytecodePatch(
     compatibleWith(NYT_GAMES_COMPATIBILITY)
 
     execute {
-        // isSubscribed gate — SubauthEntitlementClientImpl.r()
-        // Single source of subscription truth. Propagates through full delegate chain.
+        // isSubscribed gate — SubauthEntitlementClientImpl.P()
+        // Single source of subscription truth for the whole app:
+        // AppEntitlementsImpl.g() → SubauthRxJavaClientImpl.i()
+        // → GamesSubauth2PurchaseClientImpl.d() → P() → UserEntitlements.
         IsSubscribedFingerprint.method.apply {
             clearBody()
             addInstructions(

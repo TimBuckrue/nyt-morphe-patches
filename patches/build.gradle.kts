@@ -1,13 +1,13 @@
-group = "app.rushiranpise.morphe-patches"
+group = "app.timbuckrue.nyt-morphe-patches"
 
 patches {
     about {
-        name = "Doom's Morphe Patches"
-        description = "New mask, same task. All patches answer to Doom."
-        source = "https://github.com/rushiranpise/morphe-patches"
-        author = "rushiranpise"
-        contact = "https://github.com/rushiranpise"
-        website = "https://morphe.software/add-source?github=rushiranpise/morphe-patches"
+        name = "NYT Games Morphe Patches"
+        description = "Morphe patches for the NYT Games app (Wordle, Crossword, Spelling Bee, ...)."
+        source = "https://github.com/TimBuckrue/nyt-morphe-patches"
+        author = "TimBuckrue"
+        contact = "https://github.com/TimBuckrue"
+        website = "https://github.com/TimBuckrue/nyt-morphe-patches"
         license = "GPLv3"
     }
 }
@@ -16,44 +16,6 @@ kotlin {
     compilerOptions {
         freeCompilerArgs.add("-Xcontext-parameters")
     }
-}
-
-val generatedSecretsDir = layout.buildDirectory.dir("generated/secrets/kotlin")
-
-sourceSets {
-    main {
-        kotlin.srcDir(generatedSecretsDir)
-    }
-}
-
-fun String.kotlinStringLiteral() = replace("\\", "\\\\").replace("\"", "\\\"")
-
-val generateSecrets by tasks.registering {
-    val sharedMapsApiKey = providers.environmentVariable("SHARED_MAPS_API_KEY")
-    inputs.property("SHARED_MAPS_API_KEY", sharedMapsApiKey.orElse(""))
-    outputs.dir(generatedSecretsDir)
-
-    doLast {
-        val outputDir = generatedSecretsDir.get().asFile.resolve("app/template/patches/shared")
-        outputDir.mkdirs()
-        outputDir.resolve("BuildSecrets.kt").writeText(
-            """
-            package app.template.patches.shared
-
-            internal object BuildSecrets {
-                const val SHARED_MAPS_API_KEY = "${sharedMapsApiKey.orNull.orEmpty().kotlinStringLiteral()}"
-            }
-            """.trimIndent(),
-        )
-    }
-}
-
-tasks.named("compileKotlin") {
-    dependsOn(generateSecrets)
-}
-
-tasks.named("sourcesJar") {
-    dependsOn(generateSecrets)
 }
 
 // Separate configuration so gson is available at runtime for the

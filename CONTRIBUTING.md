@@ -4,17 +4,17 @@ This document describes how to contribute to Morphe Patches template.
 
 ## 📖 Resources to help you get started
 
-* [Issues](https://github.com/rushiranpise/morphe-patches/issues) are where we keep track of bugs and feature requests
+* [Issues](https://github.com/TimBuckrue/nyt-morphe-patches/issues) are where we keep track of bugs and feature requests
 
 ## 🙏 Submitting a feature request
 
 Features can be requested by opening an issue using the
-[Feature request issue template](https://github.com/rushiranpise/morphe-patches/issues/new?labels=Feature+request&template=feature_request.yml&title=feat%3A+).
+[Feature request issue template](https://github.com/TimBuckrue/nyt-morphe-patches/issues/new?labels=Feature+request&template=feature_request.yml&title=feat%3A+).
 
 ## 🐞 Submitting a bug report
 
 If you encounter a bug while using Morphe Patches template, open an issue using the
-[Bug report issue template](https://github.com/rushiranpise/morphe-patches/issues/new?labels=Bug+report&template=bug_report.yml&title=bug%3A+).
+[Bug report issue template](https://github.com/TimBuckrue/nyt-morphe-patches/issues/new?labels=Bug+report&template=bug_report.yml&title=bug%3A+).
 
 Bug reports must include logs, the patch source release used to create the patched APK (for example `stable v1.8.0` or `dev v1.8.0-dev.3`), and the APK source/type.
 
