@@ -6,7 +6,7 @@ import app.morphe.patcher.patch.Compatibility
 
 object Constants {
 
-    val NYT_GAMES_COMPATIBILITY = Compatibility(
+val NYT_GAMES_COMPATIBILITY = Compatibility(
         name = "NYT Games",
         packageName = "com.nytimes.crossword",
         apkFileType = ApkFileType.APKM,
